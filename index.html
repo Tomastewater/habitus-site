@@ -1,481 +1,443 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es-AR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DeliveryFinance - Presentación Interactiva</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        zen: {
-                            bg: '#f4f7f4',
-                            surface: '#ffffff',
-                            text: '#2d3748',
-                            muted: '#718096',
-                            primary: '#4ade80',
-                            primaryDark: '#22c55e',
-                            secondary: '#fbbf24',
-                            danger: '#f87171',
-                            border: '#e2e8f0'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background-color: #f4f7f4;
-            color: #2d3748;
-        }
-        .chart-container {
-            position: relative;
-            width: 100%;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-            height: 350px;
-            max-height: 400px;
-        }
-        .glass-panel {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(226, 232, 240, 0.8);
-        }
-        .hide {
-            display: none;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habitus</title>
+<meta name="claude:search" content="Página de inicio de Habitus, una app Android de finanzas personales para quienes cobran distinto cada semana. Muestra un teléfono interactivo, un cálculo de cuánto se puede gastar por día, un simulador de meta diaria, funciones, instalación y preguntas. Degradé azul a verde azulado con puntos animados, estilo landing de app.">
+<meta name="description" content="Habitus es una app Android para quienes cobran distinto cada semana: te muestra cuánto podés usar por día y cuánto te falta hacer para cubrir tus pagos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3ClinearGradient id='g' y1='1' x2='1' y2='0'%3E%3Cstop stop-color='%231e3a8a'/%3E%3Cstop offset='1' stop-color='%231c8a82'/%3E%3C/linearGradient%3E%3Crect width='34' height='34' rx='10' fill='url(%23g)'/%3E%3Cpath d='M10 8v18M24 8v18M10 17h14' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f6,#12151c);--card:light-dark(#fff,#1e222c);--ink:light-dark(#1a1b21,#eef0f5);--soft:light-dark(#555763,#b4b8c4);--line:light-dark(#e5e7eb,#303642);--blue:light-dark(#1e3a8a,#8fb4f5);--green:light-dark(#006c49,#6ee7b7);--red:light-dark(#ba1a1a,#fda4af);
+--sky:linear-gradient(to top right,light-dark(#2e56a6,#1b3468),light-dark(#2a6ca4,#1b466c) 45%,light-dark(#1c8a82,#135a55))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Roboto,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:800;line-height:1.06;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,52px)}h2{font-size:clamp(31px,4.2vw,46px)}h3{font-size:20px;line-height:1.25}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(20px,3vw)}
+section{padding:clamp(64px,9vw,120px) 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,88px);align-items:center}
+.lead{font-size:19px;color:var(--soft);max-width:34em;margin-top:18px}
+.small{font-size:14px;color:var(--soft)}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:3px;border-radius:8px}
+button{font:inherit;cursor:pointer}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.sky{position:relative;background:var(--sky);color:#fff;isolation:isolate}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.sky .lead,.sky .small{color:#ffffffe0}
+nav{display:flex;align-items:center;gap:26px;padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;text-decoration:none;margin-right:auto;min-height:44px}
+.logo svg{width:36px;height:36px}
+nav a:not(.logo){text-decoration:none;font-weight:500;font-size:16px;min-height:44px;display:flex;align-items:center}
+nav a:not(.logo):hover{text-decoration:underline;text-underline-offset:6px}
+.hero{padding-top:clamp(12px,2vw,28px)}
+.hero .copy{padding-bottom:clamp(20px,8vw,130px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:0 28px;border-radius:99px;border:0;background:#fff;color:#1e3a8a;font-weight:700;font-size:18px;text-decoration:none;box-shadow:0 14px 30px -10px #0b1c44a0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 22px 36px -12px #0b1c44b0}.btn:active{transform:scale(.97)}
+.btn:hover .i{animation:drop .7s}
+@keyframes drop{40%{transform:translateY(5px)}}
+.get{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:30px}
+
+/* Teléfono */
+.stage{perspective:1300px;display:grid;justify-items:center;margin-bottom:-90px;position:relative;z-index:2}
+.tilt{position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx,4deg)) rotateY(var(--ry,-13deg));transition:transform .25s ease-out}
+.phone{width:300px;height:620px;border-radius:46px;padding:9px;background:linear-gradient(120deg,#3b4152,#11141c 30%,#0b0d13);box-shadow:1px 0 0 #6b7388,3px 1px 0 #2a2f3d,6px 2px 0 #1a1e29,9px 3px 0 #0f121a,30px 50px 60px -18px #06102bb0}
+.screen{position:relative;height:100%;border-radius:38px;overflow:hidden;background:#f3f4f6;color:#1a1b21;color-scheme:light;font-size:12px;line-height:1.35}
+.screen::before{content:"";position:absolute;inset:0 0 auto;height:310px;background:radial-gradient(#ffffff38 1px,transparent 1.4px) 0 0/7px 7px,linear-gradient(to top right,#2e56a6,#2a6ca4 45%,#1c8a82);mask:linear-gradient(#000 64%,transparent)}
+.top{position:relative;display:flex;align-items:center;gap:9px;padding:24px 16px 10px;color:#fff}
+.top b{display:block;font-size:13px;font-weight:800}
+.top i,.top u{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;text-decoration:none;font-weight:700;background:#ffffff24;border:1px solid #ffffff3d}
+.top u{margin-left:auto}.top .i{width:16px;height:16px}
+.view{position:relative;padding:4px 14px;display:grid;gap:11px}
+.view h4{margin:0 2px;font-size:20px;font-weight:800;color:#fff}
+.w{background:#fff;border-radius:20px;padding:13px;box-shadow:0 5px 16px -8px #12224f59}
+.w small,.duo small{display:block;color:#666773;font-size:10.5px;font-weight:700}
+.bal{font-size:27px;font-weight:800;line-height:1.2}
+.duo{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #75768226;margin-top:8px;padding-top:8px}
+.duo b{font-size:14px}.g{color:#006c49}.r{color:#ba1a1a}
+.resp{display:flex;align-items:center;gap:13px;margin-top:6px}.resp b{display:block;font-size:17px}
+.mini{width:62px;height:62px;flex:none}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:4px;font-size:11px;font-weight:700}
+.quick span{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;margin:0 auto 4px}
+.row{display:flex;align-items:center;gap:10px;padding:8px 0}.row+.row{border-top:1px solid #eceef1}
+.row>span{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;flex:none}.row .i,.quick .i{width:17px;height:17px}
+.row div{flex:1}.row div b{display:block}.row div em{font-style:normal;color:#666773;font-size:11px}
+.bar{height:8px;border-radius:9px;background:#e5e7eb;overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#1e3a8a,#0f766e)}
+.tabs{position:absolute;left:10px;right:10px;bottom:10px;height:58px;border-radius:99px;background:#fffffff2;border:1.5px solid #fff;box-shadow:0 8px 22px -4px #0a14304d;display:grid;grid-template-columns:repeat(5,1fr);padding:5px}
+.pill{position:absolute;top:5px;bottom:5px;left:var(--l,5px);right:var(--r,80%);border-radius:99px;background:#dce1ff}
+.tabs button{position:relative;border:0;background:none;padding:0;color:#4a4f5e;font-size:10.5px;display:grid;justify-items:center;align-content:center;gap:1px;border-radius:99px}
+.tabs button .i{width:18px;height:18px;transition:transform .35s}
+.tabs [aria-pressed=true]{color:#1e3a8a;font-weight:700}.tabs [aria-pressed=true] .i{transform:scale(1.18)}
+.float{position:absolute;display:flex;gap:11px;align-items:center;background:#fffffff5;color:#1a1b21;border-radius:20px;padding:12px 16px 12px 12px;font-size:14px;line-height:1.3;box-shadow:0 22px 40px -14px #06102b99;pointer-events:none;white-space:nowrap}
+.float span{width:38px;height:38px;border-radius:12px;display:grid;place-items:center}
+.float b{display:block}
+.f1{left:-158px;top:150px;transform:translateZ(80px)}.f2{right:-70px;top:452px;transform:translateZ(120px)}
+.float>div{display:contents}
+.bob{animation:bob 6s ease-in-out infinite}.f2.bob{animation-delay:-3s}
+@keyframes bob{50%{translate:0 -13px}}
+.hint{margin-bottom:20px;text-align:center}
+.after{padding-top:clamp(150px,13vw,170px)}
+
+/* Respiro */
+.ring{position:relative;max-width:400px;width:100%;margin:0 auto;aspect-ratio:1}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
+.ring circle{fill:none;stroke-width:15;stroke-linecap:round}
+.ring .val,.mini .val{transition:stroke-dashoffset 1s cubic-bezier(.3,1.25,.5,1),stroke .5s}
+.ring>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:2px}
+.ring strong{font-size:clamp(38px,6vw,56px);font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.calc{margin:28px 0 0;padding:0}
+.calc div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:11px 0}
+.calc dt{color:var(--soft)}.calc dd{margin:0;font-weight:700}
+.calc span{grid-column:1/-1;height:10px;border-radius:9px;transition:width .7s cubic-bezier(.3,1.2,.5,1)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.acts button{min-height:48px;border-radius:99px;padding:0 22px;font-weight:700;font-size:16px;border:2px solid var(--blue);background:none;color:var(--blue);transition:transform .2s}
+.acts button:first-child{background:#1e3a8a;border-color:#1e3a8a;color:#fff}.acts button:active{transform:scale(.96)}.acts button:disabled{opacity:.45;cursor:default}
+
+/* Horizonte */
+.hor{background:light-dark(#0f766e,#0b4a46);color:#fff}.hor .lead,.hor .small{color:#ffffffe6}
+.goal{font-size:clamp(46px,8vw,84px);font-weight:800;line-height:1;letter-spacing:-.03em}
+.days{height:210px;display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:clamp(4px,.7vw,9px);align-items:end;margin:26px 0 12px;border-bottom:2px solid #ffffff73}
+.days i{height:var(--h);background:#fff;border-radius:9px 9px 0 0;transition:height .6s cubic-bezier(.3,1.5,.5,1),background .3s;transition-delay:calc(var(--n)*18ms)}
+.days i.off{height:8px;background:#ffffff4d}
+label{display:block;font-weight:500}
+input[type=range]{appearance:none;width:100%;height:44px;background:linear-gradient(#ffffff73 0 0) center/100% 8px no-repeat;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:0;box-shadow:0 4px 12px #0006}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#fff;border:0}
+.chk{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}.chk input{width:22px;height:22px;accent-color:#1e3a8a}
+
+/* Funciones */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:44px}
+.bento article{grid-column:span 2;background:var(--card);border-radius:24px;padding:26px;box-shadow:0 12px 30px -20px #12224f80;display:flex;flex-direction:column;gap:8px;transition:translate .35s cubic-bezier(.3,1.5,.5,1),box-shadow .35s}
+.bento article:hover{translate:0 -6px;box-shadow:0 26px 40px -22px #12224fa0}
+.bento article:nth-child(-n+2){grid-column:span 3}
+.bento article:nth-child(1){background:#1e3a8a;color:#fff}.bento article:nth-child(1) p{color:#dce1ff}
+.bento p{color:var(--soft)}
+.art{min-height:112px;display:grid;align-content:center;margin-bottom:8px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;text-align:center;font-size:14px;font-weight:700}
+.week span{padding:14px 0;border-radius:13px;background:#ffffff1f}.week .c{background:#6cf8bb;color:#00432d}
+.week small{grid-column:span 7;text-align:right;font-weight:500;font-size:14px;color:#dce1ff}
+.cc{display:flex;gap:18px;align-items:center}
+.cc>div{width:158px;height:98px;border-radius:16px;padding:14px;color:#fff;background:linear-gradient(120deg,#6d28d9,#8b5cf6);display:flex;align-items:end;font-weight:700;font-size:15px;rotate:-5deg;box-shadow:0 14px 22px -12px #4c1d95;flex:none}
+.cuo{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.cuo i{height:30px;border-radius:8px;background:var(--line)}.cuo .p{background:#8b5cf6}.cuo small{grid-column:span 6;font-size:14px;color:var(--soft)}
+.split{display:flex;height:46px;gap:5px;font-weight:700;font-size:14px;color:#fff}.split span{flex:1;display:grid;place-items:center;background:#0f766e}.split span:first-child{background:#1e3a8a;border-radius:14px 0 0 14px}.split span:last-child{border-radius:0 14px 14px 0}
+.big{font-size:40px;font-weight:800;letter-spacing:-.02em;color:var(--blue);line-height:1.1}.bento .bar{height:14px;background:var(--line)}
+.duoc{display:flex;gap:10px;align-items:center;font-weight:800;font-size:24px}.duoc span{flex:1;padding:16px 8px;text-align:center;border-radius:16px;background:light-dark(#dce1ff,#2b3863);color:var(--blue)}
+.duoc span:last-child{background:light-dark(#ccfbf1,#17453f);color:var(--green)}
+.aviso{grid-column:1/-1!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 44px!important;align-items:center}
+.stack{position:relative;padding-bottom:18px}
+.stack::before,.stack::after{content:"";position:absolute;inset:14px 14px 8px;border-radius:18px;background:var(--line)}.stack::after{inset:22px 28px 0;opacity:.6;z-index:0}
+.note{position:relative;z-index:1;background:light-dark(#fffbeb,#38301b);border:1px solid #f59e0b;border-radius:18px;padding:16px 18px}
+
+/* Datos, instalación, preguntas */
+.data{background:light-dark(#1e3a8a,#17285c);color:#fff}
+.data ul{list-style:none;margin:0;padding:0}.data li{display:flex;gap:16px;padding:19px 0;border-top:1px solid #ffffff38;font-size:18px}.data li:first-child{border:0}.data li .i{width:26px;height:26px;color:#6cf8bb}
+.data .lead{color:#dce1ff}
+.steps{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.steps li>span{display:grid;place-items:center;width:64px;height:64px;border-radius:20px;background:var(--sky);color:#fff;margin-bottom:18px}.steps .i{width:28px;height:28px}.steps p{color:var(--soft);margin-top:6px}
+.faq{padding-top:0}.faq .two{align-items:start}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:700;font-size:18px;padding:18px 0;min-height:44px}details p{padding-bottom:20px;color:var(--soft)}
+.end{text-align:center}.end .get{justify-content:center}.end .lead{margin-inline:auto}
+footer{padding:36px 0;font-size:15px;color:var(--soft)}footer .wrap{display:flex;flex-wrap:wrap;gap:14px 34px;align-items:center}footer p{flex:1 1 340px}footer a{display:inline-flex;min-height:44px;align-items:center}
+
+@media(max-width:1180px){.f1{left:-70px;top:-6px}.f2{right:-30px;top:446px}.hint{margin-bottom:58px}}
+@media(max-width:900px){.two,.aviso{grid-template-columns:minmax(0,1fr)!important}nav a.sec{display:none}.bento article,.bento article:nth-child(-n+2){grid-column:span 3}.bento article:nth-child(5){grid-column:1/-1}.hero .copy{padding-bottom:0}.steps{grid-template-columns:minmax(0,1fr)}.hero{padding-top:12px}}
+@media(max-width:600px){.bento article:nth-child(n),.bento article:nth-child(-n+2){grid-column:1/-1}.f1{left:-14px;top:-20px}.f2{right:-14px}.float{font-size:13px;padding:9px 13px 9px 9px}.hero .btn,.end .btn{width:100%}.cc>div{width:128px;height:82px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
-<body class="antialiased min-h-screen flex flex-col">
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="hg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#1e3a8a"/><stop offset="1" stop-color="#1c8a82"/></linearGradient>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></symbol>
+<symbol id="cash" viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z"/></symbol>
+<symbol id="work" viewBox="0 0 24 24"><path d="M3 8h18v12H3zM9 8V4h6v4M3 13h18"/></symbol>
+<symbol id="card" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 10h18M7 15h3"/></symbol>
+<symbol id="food" viewBox="0 0 24 24"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-3 2-3 8 0 10"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M4 8h15l-4-4M20 16H5l4 4"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M7 2h10v20H7zM11 18h2"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20v-11"/></symbol>
+<symbol id="house" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M6 9v12h12V9"/></symbol>
+</defs></svg>
 
-<!-- Chosen Palette: Zen Garden (Warm neutral background #f4f7f4, pure white surfaces, dark gray text #2d3748, calming green accents #4ade80 for growth/success, amber #fbbf24 for warnings/attention). -->
-<!-- Application Structure Plan: The SPA uses a vertical, storytelling dashboard layout designed to guide the user from the core problem to the strategic solution. 1. 'Visión General' sets the context. 2. 'El Problema' uses an interactive chart to make the abstract pain point (variable income) concrete. 3. 'La Solución' demonstrates the gamified value proposition interactively. 4. 'Estrategia (FODA)' uses a tabbed layout and polar chart to condense complex strategic data into an easily explorable format. 5. 'Roadmap' presents future features in a clean grid. This structure prioritizes the narrative flow of the project's justification and roadmap over a static document format. -->
-<!-- Visualization & Content Choices: 1. Line Chart (Chart.js): Contrasts linear vs gig economy income to vividly illustrate the core problem of financial uncertainty. 2. CSS/HTML Gamification Simulator: Demonstrates the 'Plant Avatar' concept without needing external assets, proving the UX concept. 3. Polar Area Chart (Chart.js): Visualizes the SWOT (FODA) analysis weightings, making a typically dry text matrix interactive and visually engaging. 4. Unicode Icons: Used exclusively instead of SVG for aesthetics to adhere strictly to constraints while maintaining a modern feel. -->
-<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
-
-<nav class="sticky top-0 z-50 glass-panel shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between h-16 items-center">
-            <div class="flex-shrink-0 flex items-center gap-2 font-bold text-xl text-zen-primaryDark">
-                <span class="text-2xl">&#x1F33F;</span> DeliveryFinance
-            </div>
-            <div class="hidden md:flex space-x-8">
-                <a href="#vision" class="text-zen-text hover:text-zen-primaryDark transition-colors font-medium">Visión</a>
-                <a href="#problema" class="text-zen-text hover:text-zen-primaryDark transition-colors font-medium">El Problema</a>
-                <a href="#solucion" class="text-zen-text hover:text-zen-primaryDark transition-colors font-medium">Solución</a>
-                <a href="#foda" class="text-zen-text hover:text-zen-primaryDark transition-colors font-medium">Análisis FODA</a>
-                <a href="#roadmap" class="text-zen-text hover:text-zen-primaryDark transition-colors font-medium">Roadmap</a>
-            </div>
-        </div>
+<div class="sky" id="inicio">
+  <canvas aria-hidden="true"></canvas>
+  <header class="wrap"><nav aria-label="Principal">
+    <a class="logo" href="#inicio"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x=".75" y=".75" width="32.5" height="32.5" rx="10" fill="url(#hg)" stroke="#ffffff80" stroke-width="1.5"/><path d="M10.500 9v16M23.500 9v16M10.500 17h13" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>Habitus</a>
+    <a class="sec" href="#funciones">Funciones</a><a class="sec" href="#datos">Tus datos</a><a class="sec" href="#instalar">Cómo instalarla</a><a href="#descargar">Descargar</a>
+  </nav></header>
+  <div class="wrap hero two">
+    <div class="copy">
+      <h1>Sabé cuánto podés gastar hoy, aunque cobres distinto cada semana.</h1>
+      <p class="lead">Habitus es una app de finanzas personales para repartidores, freelancers y cualquiera con ingresos variables. Anotás lo que entra y lo que sale, y ella hace las cuentas con lo que todavía debés.</p>
+      <div class="get">
+        <a class="btn" href="https://mihabitusfinanciero.com/habitus.apk"><svg class="i" aria-hidden="true"><use href="#down"/></svg>Descargar para Android</a>
+        <p class="small">Android 7 o superior, 5 MB.<br>Próximamente en Google Play.</p>
+      </div>
     </div>
-</nav>
+    <div class="stage">
+      <p class="small hint">Tocá las pestañas del teléfono. Datos de ejemplo.</p>
+      <div class="tilt">
+        <div class="phone"><div class="screen">
+          <div class="top"><i>S</i><div><b>HABITUS</b>Buen día Sofi</div><u><svg class="i" aria-hidden="true"><use href="#bell"/></svg></u></div>
+          <div class="view" aria-live="polite"></div>
+          <div class="tabs" role="group" aria-label="Pantallas de la app"><div class="pill"></div></div>
+        </div></div>
+        <div class="float f1 bob"><span style="background:#ccfbf1;color:#006c49"><svg class="i" aria-hidden="true"><use href="#work"/></svg></span><p><b>Cobro de reparto</b><b class="g">+ $ 64.000</b></p></div>
+        <div class="float f2 bob"><span style="background:#dce1ff;color:#1e3a8a"><svg class="i" aria-hidden="true"><use href="#star"/></svg></span><p><b>Meta: casco nuevo</b>65 % completado</p></div>
+      </div>
+    </div>
+  </div>
+</div>
 
-<main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16">
+<main>
+<section class="after" id="respiro"><div class="wrap two">
+  <div class="ring">
+    <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" stroke="var(--line)"/><circle class="val" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="100" stroke-dashoffset="28" stroke="#10b981"/></svg>
+    <div aria-live="polite"><span>Podés usar</span><strong id="perday">$ 14.000</strong><span>por día</span><b id="state" class="small">Te queda el 72 % de tu margen</b></div>
+  </div>
+  <div>
+    <h2>Tu saldo no es lo que podés gastar</h2>
+    <p class="lead">El Respiro del mes le resta a tu saldo lo que está por vencer y le suma lo que vas a cobrar. Lo que queda se reparte entre los días que faltan.</p>
+    <dl class="calc" id="calc"></dl>
+    <div class="acts"><button id="buy">Gastar $ 28.000</button><button id="undo" disabled>Empezar de nuevo</button></div>
+    <p class="small" style="margin-top:14px">Ejemplo con 14 días por delante. Probá una compra y mirá cómo cambia.</p>
+  </div>
+</div></section>
 
-    <section id="vision" class="pt-8">
-        <div class="text-center max-w-3xl mx-auto mb-12">
-            <h1 class="text-4xl md:text-5xl font-extrabold text-zen-text mb-6">El orden dentro del caos de la Gig Economy</h1>
-            <p class="text-lg text-zen-muted mb-8">Un ecosistema de inteligencia financiera diseñado específicamente para la realidad no lineal de los trabajadores de delivery.</p>
-        </div>
+<section class="hor" id="horizonte"><div class="wrap two">
+  <div>
+    <h2>Cuánto tenés que hacer cada día que trabajás</h2>
+    <p class="lead">Horizonte junta tus pagos hasta la fecha que elijas y los divide por los días que vas a trabajar. Si hoy hacés esa plata, venís bien.</p>
+    <div style="margin-top:28px">
+      <label for="d">Días que vas a trabajar: <b id="dn">10</b> de 14</label>
+      <input type="range" id="d" min="4" max="14" value="10">
+      <label class="chk"><input type="checkbox" id="usecash" checked>Usar los $ 120.000 que ya tenés en cuenta</label>
+    </div>
+  </div>
+  <div>
+    <p aria-live="polite"><span class="goal" id="goal">$ 24.000</span><br>por día trabajado</p>
+    <div class="days" id="bars" aria-hidden="true"></div>
+    <p class="small">Ejemplo: $ 360.000 en pagos durante las próximas dos semanas. <span id="left">Te faltan $ 240.000.</span></p>
+  </div>
+</div></section>
 
-        <div class="grid md:grid-cols-2 gap-8">
-            <div class="bg-zen-surface p-8 rounded-2xl shadow-sm border border-zen-border hover:shadow-md transition-shadow">
-                <div class="text-4xl mb-4">&#x1F3AF;</div>
-                <h2 class="text-2xl font-bold mb-3">Misión</h2>
-                <p class="text-zen-muted leading-relaxed">Empoderar a los trabajadores de la economía colaborativa mediante herramientas tecnológicas que transformen la incertidumbre de sus ingresos variables en una estrategia financiera clara. El objetivo es permitirles alcanzar sus metas personales con menos estrés y una organización superior.</p>
-            </div>
-            <div class="bg-zen-surface p-8 rounded-2xl shadow-sm border border-zen-border hover:shadow-md transition-shadow">
-                <div class="text-4xl mb-4">&#x1F52D;</div>
-                <h2 class="text-2xl font-bold mb-3">Visión a Futuro</h2>
-                <p class="text-zen-muted leading-relaxed">Convertirse en el asistente estratégico líder a nivel global para trabajadores independientes. Evolucionar de una herramienta de registro a un ecosistema que prediga tendencias de mercado y optimice proactivamente la calidad de vida.</p>
-            </div>
-        </div>
-    </section>
+<section id="funciones"><div class="wrap">
+  <h2>Todo lo que se mueve en tu mes</h2>
+  <div class="bento">
+    <article><div class="art"><div class="week"><span>L</span><span>M</span><span class="c">M</span><span>J</span><span>V</span><span>S</span><span>D</span><small>Los miércoles cobrás</small></div></div><h3>Varios trabajos, cada uno con su ciclo</h3><p>Cargá cuándo cierra y cuándo paga cada uno: por día, semana, mes o trimestre.</p></article>
+    <article><div class="art"><div class="cc"><div>Tu tarjeta</div><p class="cuo"><i class="p"></i><i class="p"></i><i class="p"></i><i></i><i></i><i></i><small>Cuota 3 de 6</small></p></div></div><h3>Tarjetas, resúmenes y cuotas</h3><p>Mirá qué cuotas te quedan y en qué resumen cae cada compra.</p></article>
+    <article><div class="art"><div class="split"><span>Vos</span><span>Lu</span><span>Nico</span></div></div><h3>Gastos compartidos</h3><p>Dividí un gasto y seguí quién te debe. En tus números cuenta solo tu parte.</p></article>
+    <article><div class="art"><div><div class="big">65 %</div><div class="bar"><i style="width:65%"></i></div></div></div><h3>Metas y presupuestos</h3><p>Ahorrá para algo puntual y poné un tope a las categorías que se te van.</p></article>
+    <article><div class="art"><div class="duoc"><span>$</span><svg class="i" aria-hidden="true"><use href="#swap"/></svg><span>US$</span></div></div><h3>Pesos y dólares</h3><p>Llevá cuentas en las dos monedas y consultá la cotización del día.</p></article>
+    <article class="aviso"><div><h3>Avisos que te ahorran cargar a mano</h3><p style="margin-top:8px">Si lo activás, Habitus reconoce compras y cobros en las notificaciones de Mercado Pago y BBVA. Nada se registra hasta que lo confirmás.</p></div>
+      <div class="stack"><div class="note"><b>Compra detectada: $ 8.400</b><br><span class="small">Mercado Pago. ¿La guardamos en Comida?</span></div></div></article>
+  </div>
+</div></section>
 
-    <section id="problema" class="pt-12">
-        <div class="bg-white p-8 md:p-12 rounded-3xl shadow-lg border border-zen-border">
-            <div class="max-w-3xl mx-auto text-center mb-10">
-                <h2 class="text-3xl font-bold mb-4">El Problema: La Ilusión del Ingreso Lineal</h2>
-                <p class="text-zen-muted">Esta sección ilustra por qué las apps financieras tradicionales fallan para los repartidores. Mientras el mundo corporativo opera con ingresos fijos, el trabajador de delivery se enfrenta a la volatilidad diaria y a costos operativos invisibles. Interactúa con el gráfico para ver la diferencia.</p>
-            </div>
+<section class="data" id="datos"><div class="wrap two">
+  <div><h2>Tus números se quedan en tu teléfono</h2><p class="lead">Habitus no los sube a servidores propios. Todo lo que cargás se guarda en el espacio privado de la app.</p></div>
+  <ul>
+    <li><svg class="i" aria-hidden="true"><use href="#ok"/></svg><span>No hace falta crear una cuenta.</span></li>
+    <li><svg class="i" aria-hidden="true"><use href="#ok"/></svg><span>No hay publicidad ni venta de datos.</span></li>
+    <li><svg class="i" aria-hidden="true"><use href="#chart"/></svg><span>Se envían a Google estadísticas de uso e informes de errores, sin los montos que cargás. Está explicado en la <a href="https://mihabitusfinanciero.com/privacidad.html">política de privacidad</a>.</span></li>
+  </ul>
+</div></section>
 
-            <div class="grid md:grid-cols-3 gap-8 mb-10">
-                <div class="bg-zen-bg p-6 rounded-xl">
-                    <div class="text-2xl mb-2">&#x1F4C9;</div>
-                    <h3 class="font-bold text-lg mb-2">Ingresos No Lineales</h3>
-                    <p class="text-sm text-zen-muted">Fluctuación diaria de ganancias que genera alta ansiedad financiera.</p>
-                </div>
-                <div class="bg-zen-bg p-6 rounded-xl">
-                    <div class="text-2xl mb-2">&#x1F6E0;&#xFE0F;</div>
-                    <h3 class="font-bold text-lg mb-2">Costos Invisibles</h3>
-                    <p class="text-sm text-zen-muted">Desgaste del vehículo, combustible y mantenimiento ignorados hasta la emergencia.</p>
-                </div>
-                <div class="bg-zen-bg p-6 rounded-xl">
-                    <div class="text-2xl mb-2">&#x1F50D;</div>
-                    <h3 class="font-bold text-lg mb-2">Incertidumbre en Metas</h3>
-                    <p class="text-sm text-zen-muted">Planificación "al ojo". Falta de respuesta a: "¿Cuántos días más debo trabajar?".</p>
-                </div>
-            </div>
+<section id="instalar"><div class="wrap">
+  <h2>Cómo instalarla</h2>
+  <p class="lead">Mientras llega a Google Play, la app se instala desde esta página.</p>
+  <ol class="steps">
+    <li><span><svg class="i" aria-hidden="true"><use href="#down"/></svg></span><h3>Descargá el archivo</h3><p>Abrí esta página en tu teléfono Android y tocá «Descargar para Android».</p></li>
+    <li><span><svg class="i" aria-hidden="true"><use href="#lock"/></svg></span><h3>Permití la instalación</h3><p>Abrí habitus.apk. Android te va a pedir permiso para instalar apps desde tu navegador. Después podés volver a quitarlo.</p></li>
+    <li><span><svg class="i" aria-hidden="true"><use href="#phone"/></svg></span><h3>Abrí Habitus</h3><p>Cargá tus cuentas y tu primer trabajo, y ya podés ver tu Respiro del mes.</p></li>
+  </ol>
+</div></section>
 
-            <div class="flex justify-center gap-4 mb-6">
-                <button id="btnSueldoFijo" class="px-6 py-2 rounded-full bg-zen-border text-zen-text font-semibold hover:bg-gray-300 transition">Ver Sueldo Fijo (App Tradicional)</button>
-                <button id="btnIngresoDelivery" class="px-6 py-2 rounded-full bg-zen-primary text-white font-semibold shadow-md hover:bg-zen-primaryDark transition">Ver Realidad Delivery</button>
-            </div>
+<section class="faq" id="preguntas"><div class="wrap two">
+  <h2>Preguntas frecuentes</h2>
+  <div>
+    <details open><summary>¿Por qué Android me muestra una advertencia?</summary><p>Porque el archivo no viene de Google Play. Es el aviso normal para cualquier app instalada desde una página. Descargala solo desde mihabitusfinanciero.com.</p></details>
+    <details><summary>¿Se conecta con mi banco o con mis apps de reparto?</summary><p>No. Habitus no entra a tus cuentas. Vos cargás los movimientos o, si activás la función, confirmás los que reconoce en las notificaciones de Mercado Pago y BBVA.</p></details>
+    <details><summary>¿Hay versión para iPhone?</summary><p>Por ahora es solo para Android.</p></details>
+    <details><summary>¿Qué pasa si desinstalo la app?</summary><p>Se borran los datos guardados en el teléfono. Antes de desinstalarla podés exportarlos desde la app.</p></details>
+  </div>
+</div></section>
 
-            <div class="chart-container">
-                <canvas id="incomeChart"></canvas>
-            </div>
-        </div>
-    </section>
-
-    <section id="solucion" class="pt-12">
-        <div class="max-w-3xl mx-auto text-center mb-10">
-            <h2 class="text-3xl font-bold mb-4">La Solución y Filosofía Zen</h2>
-            <p class="text-zen-muted">Aquí exploramos el valor agregado de DeliveryFinance. No es solo contabilidad; es una estrategia de vida. La app utiliza un lenguaje propio enfocado en el esfuerzo (tiempo restante) y gamificación visual para reducir la fatiga. Prueba el simulador interactivo de gamificación.</p>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-12 items-center">
-            <div class="space-y-6">
-                <div class="bg-zen-surface p-6 border-l-4 border-zen-primary rounded-r-xl shadow-sm">
-                    <h3 class="font-bold text-xl mb-2">Lenguaje Propio</h3>
-                    <p class="text-zen-muted">La app no juzga el gasto. Traduce el esfuerzo físico en tiempo restante. En lugar de "Gastaste de más", te dice: <strong class="text-zen-text">"Trabajando 5 días más, llegas a tu objetivo".</strong></p>
-                </div>
-                <div class="bg-zen-surface p-6 border-l-4 border-zen-primary rounded-r-xl shadow-sm">
-                    <h3 class="font-bold text-xl mb-2">Arquitectura y Privacidad</h3>
-                    <p class="text-zen-muted">Basado en <strong>Clean Architecture</strong> para escalabilidad. Privacidad <strong>Offline-First</strong> usando Room Database; los datos financieros nunca abandonan el dispositivo del usuario.</p>
-                </div>
-                <div class="bg-zen-surface p-6 border-l-4 border-zen-primary rounded-r-xl shadow-sm">
-                    <h3 class="font-bold text-xl mb-2">UX Minimalista / Zen</h3>
-                    <p class="text-zen-muted">Diseño inspirado en la calma y espacios verdes. Se evita el agobio de los gráficos financieros tradicionales de Wall Street.</p>
-                </div>
-            </div>
-
-            <div class="bg-white p-8 rounded-3xl shadow-md border border-zen-border flex flex-col items-center justify-center min-h-[400px]">
-                <h3 class="font-bold text-xl mb-2 text-center">Simulador de Recompensa Emocional</h3>
-                <p class="text-sm text-zen-muted text-center mb-8">Registra jornadas productivas para ver crecer tu meta financiera.</p>
-                
-                <div id="plantAvatar" class="text-8xl mb-6 transition-all duration-500 transform scale-100">&#x1F331;</div>
-                
-                <div class="w-full bg-gray-200 rounded-full h-4 mb-2 overflow-hidden">
-                    <div id="progressBar" class="bg-zen-primary h-4 rounded-full transition-all duration-500" style="width: 10%;"></div>
-                </div>
-                <div class="flex justify-between w-full text-xs text-zen-muted font-bold mb-8">
-                    <span>Meta: Repuesto Moto</span>
-                    <span id="progressText">10% Completado</span>
-                </div>
-
-                <button id="btnWorkDay" class="px-8 py-3 rounded-full bg-zen-text text-white font-bold hover:bg-black transition-transform active:scale-95 shadow-lg">
-                    + Registrar Día de Trabajo
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <section id="foda" class="pt-12">
-        <div class="bg-zen-surface p-8 md:p-12 rounded-3xl shadow-lg border border-zen-border">
-            <div class="max-w-3xl mx-auto text-center mb-10">
-                <h2 class="text-3xl font-bold mb-4">Análisis Estratégico (FODA)</h2>
-                <p class="text-zen-muted">Este panel desglosa el contexto interno y externo del proyecto. Selecciona una pestaña para ver los detalles específicos de cada cuadrante estratégico. El gráfico central refleja el balance cualitativo de estos factores en el éxito del proyecto.</p>
-            </div>
-
-            <div class="grid lg:grid-cols-2 gap-12 items-center">
-                <div class="chart-container">
-                    <canvas id="fodaChart"></canvas>
-                </div>
-
-                <div class="flex flex-col gap-4">
-                    <div class="flex flex-wrap gap-2 mb-4">
-                        <button class="foda-tab active px-4 py-2 rounded-lg font-bold text-sm bg-zen-primary text-white" data-target="fortalezas">&#x1F7E2; Fortalezas</button>
-                        <button class="foda-tab px-4 py-2 rounded-lg font-bold text-sm bg-gray-100 text-gray-600 hover:bg-gray-200 transition" data-target="oportunidades">&#x1F7E1; Oportunidades</button>
-                        <button class="foda-tab px-4 py-2 rounded-lg font-bold text-sm bg-gray-100 text-gray-600 hover:bg-gray-200 transition" data-target="debilidades">&#x1F534; Debilidades</button>
-                        <button class="foda-tab px-4 py-2 rounded-lg font-bold text-sm bg-gray-100 text-gray-600 hover:bg-gray-200 transition" data-target="amenazas">&#x1F7E0; Amenazas</button>
-                    </div>
-
-                    <div id="fortalezas" class="foda-content bg-green-50 p-6 rounded-xl border border-green-100">
-                        <h3 class="text-green-800 font-bold text-lg mb-4 flex items-center gap-2">&#x1F7E2; Fortalezas (Internas)</h3>
-                        <ul class="space-y-3 text-sm text-green-900">
-                            <li class="flex gap-2"><span>&#x2714;&#xFE0F;</span> <strong>Nicho Específico:</strong> Soluciona el problema real del ingreso no lineal.</li>
-                            <li class="flex gap-2"><span>&#x2714;&#xFE0F;</span> <strong>Arquitectura Robusta:</strong> Clean Architecture, Compose, Hilt, Room garantizan escalabilidad.</li>
-                            <li class="flex gap-2"><span>&#x2714;&#xFE0F;</span> <strong>Privacidad:</strong> Offline-First asegura control total al usuario.</li>
-                            <li class="flex gap-2"><span>&#x2714;&#xFE0F;</span> <strong>Propuesta Única:</strong> Gamificación algorítmica reduce el estrés.</li>
-                        </ul>
-                    </div>
-
-                    <div id="oportunidades" class="foda-content hide bg-yellow-50 p-6 rounded-xl border border-yellow-100">
-                        <h3 class="text-yellow-800 font-bold text-lg mb-4 flex items-center gap-2">&#x1F7E1; Oportunidades (Externas)</h3>
-                        <ul class="space-y-3 text-sm text-yellow-900">
-                            <li class="flex gap-2"><span>&#x1F4A1;</span> <strong>Crecimiento Gig Economy:</strong> Aumento de trabajadores independientes.</li>
-                            <li class="flex gap-2"><span>&#x1F4A1;</span> <strong>Integración E-commerce:</strong> Capturar metas directamente de sitios externos.</li>
-                            <li class="flex gap-2"><span>&#x1F4A1;</span> <strong>Educación Financiera:</strong> Enseñar a prever gastos operativos.</li>
-                        </ul>
-                    </div>
-
-                    <div id="debilidades" class="foda-content hide bg-red-50 p-6 rounded-xl border border-red-100">
-                        <h3 class="text-red-800 font-bold text-lg mb-4 flex items-center gap-2">&#x1F534; Debilidades (Internas)</h3>
-                        <ul class="space-y-3 text-sm text-red-900">
-                            <li class="flex gap-2"><span>&#x26A0;&#xFE0F;</span> <strong>Almacenamiento Local Único:</strong> Riesgo de pérdida si se pierde el teléfono (requiere backup).</li>
-                            <li class="flex gap-2"><span>&#x26A0;&#xFE0F;</span> <strong>Curva de Aprendizaje:</strong> Requiere constancia de 2 semanas para algoritmos precisos.</li>
-                            <li class="flex gap-2"><span>&#x26A0;&#xFE0F;</span> <strong>Recursos Limitados:</strong> Desarrollador solitario frente a muchas features.</li>
-                        </ul>
-                    </div>
-
-                    <div id="amenazas" class="foda-content hide bg-orange-50 p-6 rounded-xl border border-orange-100">
-                        <h3 class="text-orange-800 font-bold text-lg mb-4 flex items-center gap-2">&#x1F7E0; Amenazas (Externas)</h3>
-                        <ul class="space-y-3 text-sm text-orange-900">
-                            <li class="flex gap-2"><span>&#x26A1;</span> <strong>Apps Fintech:</strong> Billeteras virtuales agregando gestión de gastos.</li>
-                            <li class="flex gap-2"><span>&#x26A1;</span> <strong>Inestabilidad Económica:</strong> Inflación afecta proyecciones a largo plazo.</li>
-                            <li class="flex gap-2"><span>&#x26A1;</span> <strong>Cambios en Plataformas:</strong> Alteraciones en modelos de pago de las apps de delivery.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="mt-8 p-6 bg-gray-50 rounded-xl border border-gray-200">
-                <h4 class="font-bold text-zen-text mb-2">&#x1F4A1; Conclusión Estratégica</h4>
-                <p class="text-sm text-zen-muted">Priorizar la <strong>Fidelización</strong> (Avatar atractivo), <strong>Precisión</strong> (flexibilidad ante inflación) y <strong>Simplicidad</strong> (evitar agobio post-jornada).</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="roadmap" class="pt-12 pb-24">
-        <div class="max-w-3xl mx-auto text-center mb-10">
-            <h2 class="text-3xl font-bold mb-4">Roadmap: Expansión y Escalabilidad</h2>
-            <p class="text-zen-muted">Para que el proyecto escale, estas son las funcionalidades proyectadas. Esta sección interactiva permite visualizar rápidamente el alcance futuro de la aplicación, categorizado para facilitar la lectura.</p>
-        </div>
-
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div class="bg-zen-surface p-6 rounded-2xl shadow-sm border border-zen-border hover:-translate-y-1 transition-transform">
-                <div class="text-3xl mb-3">&#x1F5D2;&#xFE0F;</div>
-                <h3 class="font-bold mb-2">Scraping de Metas</h3>
-                <p class="text-sm text-zen-muted">Integración automática con e-commerce para importar precios y fotos mediante links.</p>
-            </div>
-            <div class="bg-zen-surface p-6 rounded-2xl shadow-sm border border-zen-border hover:-translate-y-1 transition-transform">
-                <div class="text-3xl mb-3">&#x2696;&#xFE0F;</div>
-                <h3 class="font-bold mb-2">Modos de Operación</h3>
-                <p class="text-sm text-zen-muted">Algoritmos adaptables: "Modo Supervivencia" (pagar deudas) vs "Modo Ahorro".</p>
-            </div>
-            <div class="bg-zen-surface p-6 rounded-2xl shadow-sm border border-zen-border hover:-translate-y-1 transition-transform">
-                <div class="text-3xl mb-3">&#x1F6E0;&#xFE0F;</div>
-                <h3 class="font-bold mb-2">Mantenimiento Predictivo</h3>
-                <p class="text-sm text-zen-muted">Alertas basadas en ingresos y kms para anticipar cambios de aceite o repuestos.</p>
-            </div>
-            <div class="bg-zen-surface p-6 rounded-2xl shadow-sm border border-zen-border hover:-translate-y-1 transition-transform">
-                <div class="text-3xl mb-3">&#x1F9D8;&#x200D;&#x2642;&#xFE0F;</div>
-                <h3 class="font-bold mb-2">Comunidad y Bienestar</h3>
-                <p class="text-sm text-zen-muted">Consejos específicos del rubro: salud postural, hidratación y mecánica.</p>
-            </div>
-            <div class="bg-zen-surface p-6 rounded-2xl shadow-sm border border-zen-border hover:-translate-y-1 transition-transform">
-                <div class="text-3xl mb-3">&#x1F4C4;</div>
-                <h3 class="font-bold mb-2">Exportación de Datos</h3>
-                <p class="text-sm text-zen-muted">Generación de reportes PDF/Excel para análisis o solicitudes de crédito.</p>
-            </div>
-            <div class="bg-zen-surface p-6 rounded-2xl shadow-sm border border-zen-border hover:-translate-y-1 transition-transform">
-                <div class="text-3xl mb-3">&#x2601;&#xFE0F;</div>
-                <h3 class="font-bold mb-2">Sync Cloud Opcional</h3>
-                <p class="text-sm text-zen-muted">Backup seguro en la nube para usuarios que operan múltiples dispositivos.</p>
-            </div>
-        </div>
-    </section>
-
-    <footer class="border-t border-zen-border py-8 text-center text-sm text-zen-muted">
-        <p class="mb-2"><strong>Conexión Personal:</strong> Creado por Miguel, Jesús y Tomas.</p>
-        <p>Buscando el orden dentro del caos. Promoviendo una vida más equilibrada para quienes mantienen las ciudades en movimiento.</p>
-    </footer>
-
+<section class="sky end" id="descargar"><canvas aria-hidden="true"></canvas><div class="wrap">
+  <h2>Empezá con lo que tenés hoy</h2>
+  <p class="lead">Cargá tu saldo y tus próximos pagos. Con eso alcanza para el primer cálculo.</p>
+  <div class="get"><a class="btn" href="https://mihabitusfinanciero.com/habitus.apk"><svg class="i" aria-hidden="true"><use href="#down"/></svg>Descargar para Android</a></div>
+  <p class="small" style="margin-top:18px">Android 7 o superior, 5 MB. Próximamente en Google Play.</p>
+</div></section>
 </main>
 
+<footer><div class="wrap">
+  <p>© 2026 Habitus. No está afiliada a Mercado Pago, BBVA ni Google. Sus nombres pertenecen a sus dueños.</p>
+  <a href="https://mihabitusfinanciero.com/privacidad.html">Privacidad</a><a href="mailto:habitus@mihabitusfinanciero.com">habitus@mihabitusfinanciero.com</a>
+</div></footer>
+
 <script>
-    const fixedIncomeData = [30000, 30000, 30000, 30000, 30000, 30000, 30000];
-    const variableIncomeData = [12000, 45000, 8000, 52000, 15000, 38000, 10000];
-    const labels = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const still = matchMedia('(prefers-reduced-motion:reduce)');
+const money = n => '$ ' + Math.round(n).toLocaleString('es-AR');
+const ico = n => `<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`;
+const shown = new WeakMap();
+// Cuenta desde el último valor mostrado hasta el nuevo
+function count(el, to, from = shown.get(el) ?? to) {
+  shown.set(el, to);
+  if (still.matches || from === to) { el.textContent = money(to); return; }
+  const t0 = performance.now();
+  const step = t => {
+    if (shown.get(el) !== to) return;
+    const p = Math.min(1, Math.max(0, (t - t0) / 800));
+    el.textContent = money(from + (to - from) * (1 - (1 - p) ** 3));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
 
-    const ctxIncome = document.getElementById('incomeChart').getContext('2d');
-    let incomeChart = new Chart(ctxIncome, {
-        type: 'line',
-        data: {
-            labels: labels,
-            datasets: [
-                {
-                    label: 'Sueldo Fijo Mensualizado',
-                    data: fixedIncomeData,
-                    borderColor: '#94a3b8',
-                    borderDash: [5, 5],
-                    backgroundColor: 'rgba(148, 163, 184, 0.1)',
-                    fill: true,
-                    tension: 0.4
-                },
-                {
-                    label: 'Ingreso Real Delivery',
-                    data: variableIncomeData,
-                    borderColor: '#4ade80',
-                    backgroundColor: 'rgba(74, 222, 128, 0.2)',
-                    borderWidth: 3,
-                    pointBackgroundColor: '#22c55e',
-                    pointRadius: 5,
-                    fill: true,
-                    tension: 0.3
-                }
-            ]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: { position: 'top' },
-                tooltip: { mode: 'index', intersect: false }
-            },
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    title: { display: true, text: 'Ingreso Diario ($)' }
-                }
-            }
-        }
-    });
+/* Teléfono */
+const tint = { g: '#006c491f;color:#006c49', r: '#ba1a1a1a;color:#ba1a1a', b: '#1e3a8a1a;color:#1e3a8a', o: '#fb923c2e;color:#a34a00' };
+const row = ([i, c, t, s, a, k = '']) => `<div class="row"><span style="background:${tint[c]}">${ico(i)}</span><div><b>${t}</b><em>${s}</em></div><b class="${k}">${a}</b></div>`;
+const box = (label, rows) => `<div class="w"><small>${label}</small>${rows.map(row).join('')}</div>`;
+const goal = (t, a, b) => `<div class="w"><b style="font-size:14px">${t}</b><div class="bar"><i style="width:${a / b * 100}%"></i></div><p style="margin-top:6px;color:#666773">${money(a)} de ${money(b)}</p></div>`;
+const sum = (label, n) => `<div class="w"><small>${label}</small><div class="bal" data-n="${n}">${money(n)}</div></div>`;
+const views = [
+  ['Inicio', 'home', () => `<h4>Mi resumen</h4><div class="w"><small>Saldo neto disponible</small><div class="bal" data-n="412500">$ 412.500</div><div class="duo"><div><small>Total ingresos</small><b class="g">$ 986.000</b></div><div><small>Total gastos</small><b class="r">$ 573.500</b></div></div></div>
+    <div class="w"><small>Respiro del mes</small><div class="resp"><svg class="mini" viewBox="0 0 60 60"><g fill="none" stroke-width="7" stroke-linecap="round" transform="rotate(-90 30 30)"><circle cx="30" cy="30" r="25" stroke="#e5e7eb"/><circle class="val" cx="30" cy="30" r="25" pathLength="100" stroke-dasharray="100" stroke-dashoffset="28" stroke="#10b981"/></g><text x="30" y="34.500" text-anchor="middle" font-size="13" font-weight="800" fill="#1a1b21">72%</text></svg><div>Puedo usar aprox.<b>$ 14.000 por día</b>hasta el 30 nov</div></div></div>
+    <div class="w quick">${[['work', 'g', 'Cobrar'], ['food', 'r', 'Comida'], ['swap', 'b', 'Transferir'], ['card', 'o', 'Pagar']].map(([i, c, t]) => `<div><span style="background:${tint[c]}">${ico(i)}</span>${t}</div>`).join('')}</div>`],
+  ['Historial', 'list', () => `<h4>Historial</h4>` + box('Hoy', [['work', 'g', 'Reparto', 'Cuenta principal', '+ $ 64.000', 'g'], ['food', 'r', 'Almuerzo', 'Comida', '− $ 8.400', 'r']]) + box('Ayer', [['work', 'g', 'Diseño de logo', 'Freelance', '+ $ 90.000', 'g'], ['house', 'r', 'Internet', 'Gasto fijo', '− $ 31.000', 'r'], ['swap', 'b', 'Transferencia', 'A ahorros', '$ 20.000']])],
+  ['Gastos', 'cal', () => `<h4>Gastos</h4>` + sum('Por pagar', 424500) + box('Próximos vencimientos', [['house', 'r', 'Alquiler de cochera', 'Vence el 20 nov', '$ 95.000'], ['cal', 'r', 'Seguro de la moto', 'Vence el 22 nov', '$ 91.000'], ['card', 'o', 'Resumen de tarjeta', 'Vence el 25 nov', '$ 238.500']])],
+  ['Ingresos', 'cash', () => `<h4>Ingresos</h4>` + sum('Por cobrar', 208000) + box('Mis trabajos', [['work', 'g', 'Reparto', 'Semanal, paga el miércoles', '$ 128.000', 'g'], ['work', 'g', 'Freelance', 'Mensual, paga el día 28', '$ 80.000', 'g']])],
+  ['Metas', 'star', () => `<h4>Metas</h4>` + goal('Casco nuevo', 117000, 180000) + goal('Fondo para imprevistos', 240000, 600000) + goal('Service de la moto', 72000, 90000)]
+];
+const tabs = $('.tabs'), pill = $('.pill'), view = $('.view');
+tabs.insertAdjacentHTML('beforeend', views.map(([t, i]) => `<button type="button">${ico(i)}${t}</button>`).join(''));
+const btns = $$('button', tabs);
+let cur = -1;
+function open(i) {
+  if (i === cur) return;
+  // El borde que avanza llega primero y el otro lo alcanza: el estirado de la barra de la app
+  const fwd = i > cur, fast = '.22s cubic-bezier(.3,0,.2,1)', slow = '.5s cubic-bezier(.3,1.3,.5,1)';
+  pill.style.transition = cur < 0 ? 'none' : `left ${fwd ? slow : fast},right ${fwd ? fast : slow}`;
+  pill.style.setProperty('--l', `calc(5px + (100% - 10px)*${i / 5})`);
+  pill.style.setProperty('--r', `calc(5px + (100% - 10px)*${(4 - i) / 5})`);
+  btns.forEach((b, n) => b.setAttribute('aria-pressed', n === i));
+  view.innerHTML = views[i][2]();
+  if (!still.matches) [...view.children].forEach((c, n) => c.animate([{ transform: `translateX(${fwd ? 40 : -40}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380, delay: n * 50, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'backwards' }));
+  const b = $('.bal', view);
+  if (b) count(b, +b.dataset.n, 0);
+  cur = i;
+}
+btns.forEach((b, i) => b.onclick = () => open(i));
+open(0);
 
-    document.getElementById('btnSueldoFijo').addEventListener('click', function() {
-        incomeChart.data.datasets[1].hidden = true;
-        incomeChart.data.datasets[0].hidden = false;
-        incomeChart.update();
-        this.classList.replace('bg-zen-border', 'bg-gray-400');
-        this.classList.replace('text-zen-text', 'text-white');
-        const btnDelivery = document.getElementById('btnIngresoDelivery');
-        btnDelivery.classList.replace('bg-zen-primary', 'bg-zen-border');
-        btnDelivery.classList.replace('text-white', 'text-zen-text');
-    });
+/* Inclinación con el puntero */
+const tilt = $('.tilt'), hero = $('#inicio');
+hero.addEventListener('pointermove', e => {
+  if (still.matches || e.pointerType === 'touch') return;
+  const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+  tilt.style.setProperty('--ry', x * 26 - 8 + 'deg');
+  tilt.style.setProperty('--rx', y * -14 + 2 + 'deg');
+});
+hero.addEventListener('pointerleave', () => { tilt.style.removeProperty('--rx'); tilt.style.removeProperty('--ry'); });
 
-    document.getElementById('btnIngresoDelivery').addEventListener('click', function() {
-        incomeChart.data.datasets[1].hidden = false;
-        incomeChart.update();
-        this.classList.replace('bg-zen-border', 'bg-zen-primary');
-        this.classList.replace('text-zen-text', 'text-white');
-        const btnFijo = document.getElementById('btnSueldoFijo');
-        btnFijo.classList.replace('bg-gray-400', 'bg-zen-border');
-        btnFijo.classList.replace('text-white', 'text-zen-text');
-    });
+/* Trama de semitono: misma fórmula que HalftoneBackground.kt, con el tiempo sumado a las fases */
+const mottle = (u, v, t) => ((Math.sin(u * .05 + 1.3 + t) * Math.sin(v * .06 + .4 - t * .7) + .6 * Math.sin((u + v) * .036 + 2.1 + t * .8) + .45 * Math.sin(u * .115 - v * .085 + .7 - t)) / 2.05 + 1) / 2;
+$$('.sky').forEach(sky => {
+  const cv = $('canvas', sky), cx = cv.getContext('2d'), S = 6.5;
+  let w = 0, h = 0, seen = true, raf = 0, last = 0, px = -999, py = -999;
+  const draw = time => {
+    const t = time / 2600, small = new Path2D(), big = new Path2D();
+    cx.clearRect(0, 0, w, h);
+    for (let r = 0; r * S <= h; r++) for (let c = r % 2; c * S <= w; c += 2) {
+      const x = c * S, y = r * S, near = Math.exp(-((x - px) ** 2 + (y - py) ** 2) / 14000), m = mottle(x / 6, y / 6, t) + near * .6;
+      if (m > .55) { const k = Math.min(2.7, .9 + (m - .55) * 4); big.moveTo(x + k, y); big.arc(x, y, k, 0, 7); }
+      else small.rect(x - .6, y - .6, 1.2, 1.2);
+    }
+    cx.fillStyle = '#ffffff24'; cx.fill(small);
+    cx.fillStyle = '#ffffff3d'; cx.fill(big);
+  };
+  const loop = time => {
+    raf = 0;
+    if (!seen || still.matches) return;
+    if (time - last > 32) { last = time; draw(time); } // 30 fps alcanzan
+    raf = requestAnimationFrame(loop);
+  };
+  const wake = () => { if (!raf && seen && !still.matches) raf = requestAnimationFrame(loop); };
+  const sizer = new ResizeObserver(() => {
+    const d = Math.min(devicePixelRatio || 1, 1.5);
+    w = sky.clientWidth; h = sky.clientHeight;
+    cv.width = w * d; cv.height = h * d; cx.setTransform(d, 0, 0, d, 0, 0);
+    draw(last); wake();
+  });
+  sizer.observe(sky);
+  const eye = new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); });
+  eye.observe(sky);
+  still.addEventListener('change', wake);
+  sky.addEventListener('pointermove', e => { const r = sky.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; });
+  sky.addEventListener('pointerleave', () => { px = py = -999; });
+});
 
-    let currentProgress = 10;
-    const btnWorkDay = document.getElementById('btnWorkDay');
-    const progressBar = document.getElementById('progressBar');
-    const progressText = document.getElementById('progressText');
-    const plantAvatar = document.getElementById('plantAvatar');
+/* Respiro */
+const MARGIN = 272000, FREE = 196000, BUY = 28000, DAYS = 14;
+let spent = 0;
+const lines = [['Saldo en tus cuentas', 412500, '#3b82f6', ''], ['Cobros que esperás', 208000, '#10b981', '+ '], ['Gastos fijos por vencer', 186000, '#fb923c', '− '], ['Resumen de la tarjeta', 238500, '#8b5cf6', '− ']];
+$('#calc').innerHTML = lines.map(([t, n, c, s]) => `<div><dt>${t}</dt><dd>${s}${money(n)}</dd><span style="width:${n / 4125}%;background:${c}"></span></div>`).join('') + `<div style="border-top:2px solid var(--line);font-size:20px"><dt style="color:var(--ink);font-weight:700">Te queda</dt><dd id="free">${money(FREE)}</dd></div>`;
+shown.set($('#perday'), FREE / DAYS); shown.set($('#free'), FREE);
+function respiro() {
+  const free = FREE - spent, pct = Math.round(free / MARGIN * 100), val = $('.ring .val'), saldo = 412500 - spent;
+  val.style.strokeDashoffset = 100 - pct;
+  val.style.stroke = pct >= 70 ? '#10b981' : pct >= 40 ? '#eab308' : pct >= 20 ? '#f97316' : pct ? '#ef4444' : 'transparent';
+  count($('#perday'), free / DAYS); count($('#free'), free);
+  $('#calc dd').textContent = money(saldo); $('#calc span').style.width = saldo / 4125 + '%';
+  $('#state').textContent = pct ? `Te queda el ${pct} % de tu margen` : 'Ya no tenés margen diario';
+  $('#buy').disabled = free < BUY; $('#undo').disabled = !spent;
+}
+$('#buy').onclick = () => { spent += BUY; respiro(); };
+$('#undo').onclick = () => { spent = 0; respiro(); };
 
-    btnWorkDay.addEventListener('click', function() {
-        if (currentProgress < 100) {
-            currentProgress += 15;
-            if (currentProgress > 100) currentProgress = 100;
-            
-            progressBar.style.width = currentProgress + '%';
-            progressText.innerText = currentProgress + '% Completado';
-            
-            plantAvatar.classList.add('scale-110');
-            setTimeout(() => plantAvatar.classList.remove('scale-110'), 300);
+/* Horizonte */
+const bars = $('#bars');
+bars.innerHTML = Array.from({ length: 14 }, (_, n) => `<i style="--n:${n}"></i>`).join('');
+shown.set($('#goal'), 24000);
+function horizonte() {
+  const d = +$('#d').value, left = 360000 - ($('#usecash').checked ? 120000 : 0), g = left / d;
+  $('#dn').textContent = d; $('#left').textContent = `Te faltan ${money(left)}.`;
+  count($('#goal'), g);
+  // Reparte los días trabajados a lo largo de las dos semanas
+  [...bars.children].forEach((b, n) => b.classList.toggle('off', Math.floor((n + 1) * d / 14) === Math.floor(n * d / 14)));
+  bars.style.setProperty('--h', g / 900 + '%'); // $ 90.000 es el máximo posible
+}
+$('#d').oninput = $('#usecash').onchange = horizonte;
+horizonte();
 
-            if (currentProgress >= 40 && currentProgress < 80) {
-                plantAvatar.innerHTML = '&#x1F33F;'; 
-            } else if (currentProgress >= 80) {
-                plantAvatar.innerHTML = '&#x1F333;'; 
-            }
-
-            if(currentProgress === 100) {
-                btnWorkDay.innerText = '¡Meta Alcanzada!';
-                btnWorkDay.classList.replace('bg-zen-text', 'bg-zen-primary');
-            }
-        }
-    });
-
-    const ctxFoda = document.getElementById('fodaChart').getContext('2d');
-    const fodaChart = new Chart(ctxFoda, {
-        type: 'polarArea',
-        data: {
-            labels: ['Fortalezas', 'Oportunidades', 'Debilidades', 'Amenazas'],
-            datasets: [{
-                data: [8, 7, 5, 6],
-                backgroundColor: [
-                    'rgba(74, 222, 128, 0.6)', 
-                    'rgba(251, 191, 36, 0.6)', 
-                    'rgba(248, 113, 113, 0.6)', 
-                    'rgba(251, 146, 60, 0.6)'  
-                ],
-                borderColor: [
-                    '#22c55e', '#f59e0b', '#ef4444', '#f97316'
-                ],
-                borderWidth: 1
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: { position: 'right' }
-            },
-            scales: {
-                r: {
-                    ticks: { display: false }
-                }
-            }
-        }
-    });
-
-    const fodaTabs = document.querySelectorAll('.foda-tab');
-    const fodaContents = document.querySelectorAll('.foda-content');
-
-    fodaTabs.forEach((tab, index) => {
-        tab.addEventListener('click', () => {
-            fodaTabs.forEach(t => {
-                t.classList.remove('active', 'bg-zen-primary', 'text-white');
-                t.classList.add('bg-gray-100', 'text-gray-600');
-            });
-            fodaContents.forEach(c => c.classList.add('hide'));
-
-            tab.classList.remove('bg-gray-100', 'text-gray-600');
-            
-            const targetId = tab.getAttribute('data-target');
-            if(targetId === 'fortalezas') tab.classList.add('bg-zen-primary', 'text-white');
-            if(targetId === 'oportunidades') tab.classList.add('bg-yellow-500', 'text-white');
-            if(targetId === 'debilidades') tab.classList.add('bg-red-500', 'text-white');
-            if(targetId === 'amenazas') tab.classList.add('bg-orange-500', 'text-white');
-
-            document.getElementById(targetId).classList.remove('hide');
-
-            const highlightData = [0, 0, 0, 0];
-            highlightData[index] = fodaChart.data.datasets[0].data[index];
-            
-            const defaultBg = [
-                'rgba(74, 222, 128, 0.2)', 
-                'rgba(251, 191, 36, 0.2)', 
-                'rgba(248, 113, 113, 0.2)', 
-                'rgba(251, 146, 60, 0.2)'
-            ];
-            const activeBg = [
-                'rgba(74, 222, 128, 0.8)', 
-                'rgba(251, 191, 36, 0.8)', 
-                'rgba(248, 113, 113, 0.8)', 
-                'rgba(251, 146, 60, 0.8)'
-            ];
-            
-            fodaChart.data.datasets[0].backgroundColor = defaultBg.map((color, i) => i === index ? activeBg[i] : color);
-            fodaChart.update();
-        });
-    });
-
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            document.querySelector(this.getAttribute('href')).scrollIntoView({
-                behavior: 'smooth'
-            });
-        });
-    });
-
+/* Entrada de secciones: solo se mueven, nunca se ocultan */
+const enter = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  enter.unobserve(e.target);
+  if (still.matches) return;
+  e.target.animate([{ transform: 'translateY(56px)' }, { transform: 'none' }], { duration: 750, easing: 'cubic-bezier(.2,.9,.3,1)' });
+  if (e.target.classList.contains('ring')) $('.val', e.target).animate([{ strokeDashoffset: 100 }, { strokeDashoffset: 100 - Math.round((FREE - spent) / MARGIN * 100) }], { duration: 1300, easing: 'cubic-bezier(.3,.8,.3,1)' });
+}));
+$$('main .two>*,.bento article,.steps li').forEach(e => enter.observe(e));
+}
 </script>
 </body>
 </html>
