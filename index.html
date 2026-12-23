@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeliveryFinance - Presentación Interactiva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        zen: {
+                            bg: '#f4f7f4',
+                            surface: '#ffffff',
+                            text: '#2d3748',
+                            muted: '#718096',
+                            primary: '#4ade80',
+                            primaryDark: '#22c55e',
+                            secondary: '#fbbf24',
+                            danger: '#f87171',
+                            border: '#e2e8f0'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f4f7f4;
+            color: #2d3748;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .hide {
+            display: none;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+<!-- Chosen Palette: Zen Garden (Warm neutral background #f4f7f4, pure white surfaces, dark gray text #2d3748, calming green accents #4ade80 for growth/success, amber #fbbf24 for warnings/attention). -->
+<!-- Application Structure Plan: The SPA uses a vertical, storytelling dashboard layout designed to guide the user from the core problem to the strategic solution. 1. 'Visión General' sets the context. 2. 'El Problema' uses an interactive chart to make the abstract pain point (variable income) concrete. 3. 'La Solución' demonstrates the gamified value proposition interactively. 4. 'Estrategia (FODA)' uses a tabbed layout and polar chart to condense complex strategic data into an easily explorable format. 5. 'Roadmap' presents future features in a clean grid. This structure prioritizes the narrative flow of the project's justification and roadmap over a static document format. -->
+<!-- Visualization & Content Choices: 1. Line Chart (Chart.js): Contrasts linear vs gig economy income to vividly illustrate the core problem of financial uncertainty. 2. CSS/HTML Gamification Simulator: Demonstrates the 'Plant Avatar' concept without needing external assets, proving the UX concept. 3. Polar Area Chart (Chart.js): Visualizes the SWOT (FODA) analysis weightings, making a typically dry text matrix interactive and visually engaging. 4. Unicode Icons: Used exclusively instead of SVG for aesthetics to adhere strictly to constraints while maintaining a modern feel. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+<nav class="sticky top-0 z-50 glass-panel shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16 items-center">
+            <div class="flex-shrink-0 flex items-center gap-2 font-bold text-xl text-zen-primaryDark">
+                <span class="text-2xl">&#x1F33F;</span> DeliveryFinance
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#vision" class="text-zen-text hover:text-zen-primaryDark transition-colors font-medium">Visión</a>
+                <a href="#problema" class="text-zen-text hover:text-zen-primaryDark transition-colors font-medium">El Problema</a>
+                <a href="#solucion" class="text-zen-text hover:text-zen-primaryDark transition-colors font-medium">Solución</a>
+                <a href="#foda" class="text-zen-text hover:text-zen-primaryDark transition-colors font-medium">Análisis FODA</a>
+                <a href="#roadmap" class="text-zen-text hover:text-zen-primaryDark transition-colors font-medium">Roadmap</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16">
+
+    <section id="vision" class="pt-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-zen-text mb-6">El orden dentro del caos de la Gig Economy</h1>
+            <p class="text-lg text-zen-muted mb-8">Un ecosistema de inteligencia financiera diseñado específicamente para la realidad no lineal de los trabajadores de delivery.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="bg-zen-surface p-8 rounded-2xl shadow-sm border border-zen-border hover:shadow-md transition-shadow">
+                <div class="text-4xl mb-4">&#x1F3AF;</div>
+                <h2 class="text-2xl font-bold mb-3">Misión</h2>
+                <p class="text-zen-muted leading-relaxed">Empoderar a los trabajadores de la economía colaborativa mediante herramientas tecnológicas que transformen la incertidumbre de sus ingresos variables en una estrategia financiera clara. El objetivo es permitirles alcanzar sus metas personales con menos estrés y una organización superior.</p>
+            </div>
+            <div class="bg-zen-surface p-8 rounded-2xl shadow-sm border border-zen-border hover:shadow-md transition-shadow">
+                <div class="text-4xl mb-4">&#x1F52D;</div>
+                <h2 class="text-2xl font-bold mb-3">Visión a Futuro</h2>
+                <p class="text-zen-muted leading-relaxed">Convertirse en el asistente estratégico líder a nivel global para trabajadores independientes. Evolucionar de una herramienta de registro a un ecosistema que prediga tendencias de mercado y optimice proactivamente la calidad de vida.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="problema" class="pt-12">
+        <div class="bg-white p-8 md:p-12 rounded-3xl shadow-lg border border-zen-border">
+            <div class="max-w-3xl mx-auto text-center mb-10">
+                <h2 class="text-3xl font-bold mb-4">El Problema: La Ilusión del Ingreso Lineal</h2>
+                <p class="text-zen-muted">Esta sección ilustra por qué las apps financieras tradicionales fallan para los repartidores. Mientras el mundo corporativo opera con ingresos fijos, el trabajador de delivery se enfrenta a la volatilidad diaria y a costos operativos invisibles. Interactúa con el gráfico para ver la diferencia.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-10">
+                <div class="bg-zen-bg p-6 rounded-xl">
+                    <div class="text-2xl mb-2">&#x1F4C9;</div>
+                    <h3 class="font-bold text-lg mb-2">Ingresos No Lineales</h3>
+                    <p class="text-sm text-zen-muted">Fluctuación diaria de ganancias que genera alta ansiedad financiera.</p>
+                </div>
+                <div class="bg-zen-bg p-6 rounded-xl">
+                    <div class="text-2xl mb-2">&#x1F6E0;&#xFE0F;</div>
+                    <h3 class="font-bold text-lg mb-2">Costos Invisibles</h3>
+                    <p class="text-sm text-zen-muted">Desgaste del vehículo, combustible y mantenimiento ignorados hasta la emergencia.</p>
+                </div>
+                <div class="bg-zen-bg p-6 rounded-xl">
+                    <div class="text-2xl mb-2">&#x1F50D;</div>
+                    <h3 class="font-bold text-lg mb-2">Incertidumbre en Metas</h3>
+                    <p class="text-sm text-zen-muted">Planificación "al ojo". Falta de respuesta a: "¿Cuántos días más debo trabajar?".</p>
+                </div>
+            </div>
+
+            <div class="flex justify-center gap-4 mb-6">
+                <button id="btnSueldoFijo" class="px-6 py-2 rounded-full bg-zen-border text-zen-text font-semibold hover:bg-gray-300 transition">Ver Sueldo Fijo (App Tradicional)</button>
+                <button id="btnIngresoDelivery" class="px-6 py-2 rounded-full bg-zen-primary text-white font-semibold shadow-md hover:bg-zen-primaryDark transition">Ver Realidad Delivery</button>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="incomeChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <section id="solucion" class="pt-12">
+        <div class="max-w-3xl mx-auto text-center mb-10">
+            <h2 class="text-3xl font-bold mb-4">La Solución y Filosofía Zen</h2>
+            <p class="text-zen-muted">Aquí exploramos el valor agregado de DeliveryFinance. No es solo contabilidad; es una estrategia de vida. La app utiliza un lenguaje propio enfocado en el esfuerzo (tiempo restante) y gamificación visual para reducir la fatiga. Prueba el simulador interactivo de gamificación.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <div class="bg-zen-surface p-6 border-l-4 border-zen-primary rounded-r-xl shadow-sm">
+                    <h3 class="font-bold text-xl mb-2">Lenguaje Propio</h3>
+                    <p class="text-zen-muted">La app no juzga el gasto. Traduce el esfuerzo físico en tiempo restante. En lugar de "Gastaste de más", te dice: <strong class="text-zen-text">"Trabajando 5 días más, llegas a tu objetivo".</strong></p>
+                </div>
+                <div class="bg-zen-surface p-6 border-l-4 border-zen-primary rounded-r-xl shadow-sm">
+                    <h3 class="font-bold text-xl mb-2">Arquitectura y Privacidad</h3>
+                    <p class="text-zen-muted">Basado en <strong>Clean Architecture</strong> para escalabilidad. Privacidad <strong>Offline-First</strong> usando Room Database; los datos financieros nunca abandonan el dispositivo del usuario.</p>
+                </div>
+                <div class="bg-zen-surface p-6 border-l-4 border-zen-primary rounded-r-xl shadow-sm">
+                    <h3 class="font-bold text-xl mb-2">UX Minimalista / Zen</h3>
+                    <p class="text-zen-muted">Diseño inspirado en la calma y espacios verdes. Se evita el agobio de los gráficos financieros tradicionales de Wall Street.</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-3xl shadow-md border border-zen-border flex flex-col items-center justify-center min-h-[400px]">
+                <h3 class="font-bold text-xl mb-2 text-center">Simulador de Recompensa Emocional</h3>
+                <p class="text-sm text-zen-muted text-center mb-8">Registra jornadas productivas para ver crecer tu meta financiera.</p>
+                
+                <div id="plantAvatar" class="text-8xl mb-6 transition-all duration-500 transform scale-100">&#x1F331;</div>
+                
+                <div class="w-full bg-gray-200 rounded-full h-4 mb-2 overflow-hidden">
+                    <div id="progressBar" class="bg-zen-primary h-4 rounded-full transition-all duration-500" style="width: 10%;"></div>
+                </div>
+                <div class="flex justify-between w-full text-xs text-zen-muted font-bold mb-8">
+                    <span>Meta: Repuesto Moto</span>
+                    <span id="progressText">10% Completado</span>
+                </div>
+
+                <button id="btnWorkDay" class="px-8 py-3 rounded-full bg-zen-text text-white font-bold hover:bg-black transition-transform active:scale-95 shadow-lg">
+                    + Registrar Día de Trabajo
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="foda" class="pt-12">
+        <div class="bg-zen-surface p-8 md:p-12 rounded-3xl shadow-lg border border-zen-border">
+            <div class="max-w-3xl mx-auto text-center mb-10">
+                <h2 class="text-3xl font-bold mb-4">Análisis Estratégico (FODA)</h2>
+                <p class="text-zen-muted">Este panel desglosa el contexto interno y externo del proyecto. Selecciona una pestaña para ver los detalles específicos de cada cuadrante estratégico. El gráfico central refleja el balance cualitativo de estos factores en el éxito del proyecto.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="chart-container">
+                    <canvas id="fodaChart"></canvas>
+                </div>
+
+                <div class="flex flex-col gap-4">
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <button class="foda-tab active px-4 py-2 rounded-lg font-bold text-sm bg-zen-primary text-white" data-target="fortalezas">&#x1F7E2; Fortalezas</button>
+                        <button class="foda-tab px-4 py-2 rounded-lg font-bold text-sm bg-gray-100 text-gray-600 hover:bg-gray-200 transition" data-target="oportunidades">&#x1F7E1; Oportunidades</button>
+                        <button class="foda-tab px-4 py-2 rounded-lg font-bold text-sm bg-gray-100 text-gray-600 hover:bg-gray-200 transition" data-target="debilidades">&#x1F534; Debilidades</button>
+                        <button class="foda-tab px-4 py-2 rounded-lg font-bold text-sm bg-gray-100 text-gray-600 hover:bg-gray-200 transition" data-target="amenazas">&#x1F7E0; Amenazas</button>
+                    </div>
+
+                    <div id="fortalezas" class="foda-content bg-green-50 p-6 rounded-xl border border-green-100">
+                        <h3 class="text-green-800 font-bold text-lg mb-4 flex items-center gap-2">&#x1F7E2; Fortalezas (Internas)</h3>
+                        <ul class="space-y-3 text-sm text-green-900">
+                            <li class="flex gap-2"><span>&#x2714;&#xFE0F;</span> <strong>Nicho Específico:</strong> Soluciona el problema real del ingreso no lineal.</li>
+                            <li class="flex gap-2"><span>&#x2714;&#xFE0F;</span> <strong>Arquitectura Robusta:</strong> Clean Architecture, Compose, Hilt, Room garantizan escalabilidad.</li>
+                            <li class="flex gap-2"><span>&#x2714;&#xFE0F;</span> <strong>Privacidad:</strong> Offline-First asegura control total al usuario.</li>
+                            <li class="flex gap-2"><span>&#x2714;&#xFE0F;</span> <strong>Propuesta Única:</strong> Gamificación algorítmica reduce el estrés.</li>
+                        </ul>
+                    </div>
+
+                    <div id="oportunidades" class="foda-content hide bg-yellow-50 p-6 rounded-xl border border-yellow-100">
+                        <h3 class="text-yellow-800 font-bold text-lg mb-4 flex items-center gap-2">&#x1F7E1; Oportunidades (Externas)</h3>
+                        <ul class="space-y-3 text-sm text-yellow-900">
+                            <li class="flex gap-2"><span>&#x1F4A1;</span> <strong>Crecimiento Gig Economy:</strong> Aumento de trabajadores independientes.</li>
+                            <li class="flex gap-2"><span>&#x1F4A1;</span> <strong>Integración E-commerce:</strong> Capturar metas directamente de sitios externos.</li>
+                            <li class="flex gap-2"><span>&#x1F4A1;</span> <strong>Educación Financiera:</strong> Enseñar a prever gastos operativos.</li>
+                        </ul>
+                    </div>
+
+                    <div id="debilidades" class="foda-content hide bg-red-50 p-6 rounded-xl border border-red-100">
+                        <h3 class="text-red-800 font-bold text-lg mb-4 flex items-center gap-2">&#x1F534; Debilidades (Internas)</h3>
+                        <ul class="space-y-3 text-sm text-red-900">
+                            <li class="flex gap-2"><span>&#x26A0;&#xFE0F;</span> <strong>Almacenamiento Local Único:</strong> Riesgo de pérdida si se pierde el teléfono (requiere backup).</li>
+                            <li class="flex gap-2"><span>&#x26A0;&#xFE0F;</span> <strong>Curva de Aprendizaje:</strong> Requiere constancia de 2 semanas para algoritmos precisos.</li>
+                            <li class="flex gap-2"><span>&#x26A0;&#xFE0F;</span> <strong>Recursos Limitados:</strong> Desarrollador solitario frente a muchas features.</li>
+                        </ul>
+                    </div>
+
+                    <div id="amenazas" class="foda-content hide bg-orange-50 p-6 rounded-xl border border-orange-100">
+                        <h3 class="text-orange-800 font-bold text-lg mb-4 flex items-center gap-2">&#x1F7E0; Amenazas (Externas)</h3>
+                        <ul class="space-y-3 text-sm text-orange-900">
+                            <li class="flex gap-2"><span>&#x26A1;</span> <strong>Apps Fintech:</strong> Billeteras virtuales agregando gestión de gastos.</li>
+                            <li class="flex gap-2"><span>&#x26A1;</span> <strong>Inestabilidad Económica:</strong> Inflación afecta proyecciones a largo plazo.</li>
+                            <li class="flex gap-2"><span>&#x26A1;</span> <strong>Cambios en Plataformas:</strong> Alteraciones en modelos de pago de las apps de delivery.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 p-6 bg-gray-50 rounded-xl border border-gray-200">
+                <h4 class="font-bold text-zen-text mb-2">&#x1F4A1; Conclusión Estratégica</h4>
+                <p class="text-sm text-zen-muted">Priorizar la <strong>Fidelización</strong> (Avatar atractivo), <strong>Precisión</strong> (flexibilidad ante inflación) y <strong>Simplicidad</strong> (evitar agobio post-jornada).</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="roadmap" class="pt-12 pb-24">
+        <div class="max-w-3xl mx-auto text-center mb-10">
+            <h2 class="text-3xl font-bold mb-4">Roadmap: Expansión y Escalabilidad</h2>
+            <p class="text-zen-muted">Para que el proyecto escale, estas son las funcionalidades proyectadas. Esta sección interactiva permite visualizar rápidamente el alcance futuro de la aplicación, categorizado para facilitar la lectura.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="bg-zen-surface p-6 rounded-2xl shadow-sm border border-zen-border hover:-translate-y-1 transition-transform">
+                <div class="text-3xl mb-3">&#x1F5D2;&#xFE0F;</div>
+                <h3 class="font-bold mb-2">Scraping de Metas</h3>
+                <p class="text-sm text-zen-muted">Integración automática con e-commerce para importar precios y fotos mediante links.</p>
+            </div>
+            <div class="bg-zen-surface p-6 rounded-2xl shadow-sm border border-zen-border hover:-translate-y-1 transition-transform">
+                <div class="text-3xl mb-3">&#x2696;&#xFE0F;</div>
+                <h3 class="font-bold mb-2">Modos de Operación</h3>
+                <p class="text-sm text-zen-muted">Algoritmos adaptables: "Modo Supervivencia" (pagar deudas) vs "Modo Ahorro".</p>
+            </div>
+            <div class="bg-zen-surface p-6 rounded-2xl shadow-sm border border-zen-border hover:-translate-y-1 transition-transform">
+                <div class="text-3xl mb-3">&#x1F6E0;&#xFE0F;</div>
+                <h3 class="font-bold mb-2">Mantenimiento Predictivo</h3>
+                <p class="text-sm text-zen-muted">Alertas basadas en ingresos y kms para anticipar cambios de aceite o repuestos.</p>
+            </div>
+            <div class="bg-zen-surface p-6 rounded-2xl shadow-sm border border-zen-border hover:-translate-y-1 transition-transform">
+                <div class="text-3xl mb-3">&#x1F9D8;&#x200D;&#x2642;&#xFE0F;</div>
+                <h3 class="font-bold mb-2">Comunidad y Bienestar</h3>
+                <p class="text-sm text-zen-muted">Consejos específicos del rubro: salud postural, hidratación y mecánica.</p>
+            </div>
+            <div class="bg-zen-surface p-6 rounded-2xl shadow-sm border border-zen-border hover:-translate-y-1 transition-transform">
+                <div class="text-3xl mb-3">&#x1F4C4;</div>
+                <h3 class="font-bold mb-2">Exportación de Datos</h3>
+                <p class="text-sm text-zen-muted">Generación de reportes PDF/Excel para análisis o solicitudes de crédito.</p>
+            </div>
+            <div class="bg-zen-surface p-6 rounded-2xl shadow-sm border border-zen-border hover:-translate-y-1 transition-transform">
+                <div class="text-3xl mb-3">&#x2601;&#xFE0F;</div>
+                <h3 class="font-bold mb-2">Sync Cloud Opcional</h3>
+                <p class="text-sm text-zen-muted">Backup seguro en la nube para usuarios que operan múltiples dispositivos.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-zen-border py-8 text-center text-sm text-zen-muted">
+        <p class="mb-2"><strong>Conexión Personal:</strong> Creado por Miguel, Jesús y Tomas.</p>
+        <p>Buscando el orden dentro del caos. Promoviendo una vida más equilibrada para quienes mantienen las ciudades en movimiento.</p>
+    </footer>
+
+</main>
+
+<script>
+    const fixedIncomeData = [30000, 30000, 30000, 30000, 30000, 30000, 30000];
+    const variableIncomeData = [12000, 45000, 8000, 52000, 15000, 38000, 10000];
+    const labels = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+
+    const ctxIncome = document.getElementById('incomeChart').getContext('2d');
+    let incomeChart = new Chart(ctxIncome, {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [
+                {
+                    label: 'Sueldo Fijo Mensualizado',
+                    data: fixedIncomeData,
+                    borderColor: '#94a3b8',
+                    borderDash: [5, 5],
+                    backgroundColor: 'rgba(148, 163, 184, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                },
+                {
+                    label: 'Ingreso Real Delivery',
+                    data: variableIncomeData,
+                    borderColor: '#4ade80',
+                    backgroundColor: 'rgba(74, 222, 128, 0.2)',
+                    borderWidth: 3,
+                    pointBackgroundColor: '#22c55e',
+                    pointRadius: 5,
+                    fill: true,
+                    tension: 0.3
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'top' },
+                tooltip: { mode: 'index', intersect: false }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: { display: true, text: 'Ingreso Diario ($)' }
+                }
+            }
+        }
+    });
+
+    document.getElementById('btnSueldoFijo').addEventListener('click', function() {
+        incomeChart.data.datasets[1].hidden = true;
+        incomeChart.data.datasets[0].hidden = false;
+        incomeChart.update();
+        this.classList.replace('bg-zen-border', 'bg-gray-400');
+        this.classList.replace('text-zen-text', 'text-white');
+        const btnDelivery = document.getElementById('btnIngresoDelivery');
+        btnDelivery.classList.replace('bg-zen-primary', 'bg-zen-border');
+        btnDelivery.classList.replace('text-white', 'text-zen-text');
+    });
+
+    document.getElementById('btnIngresoDelivery').addEventListener('click', function() {
+        incomeChart.data.datasets[1].hidden = false;
+        incomeChart.update();
+        this.classList.replace('bg-zen-border', 'bg-zen-primary');
+        this.classList.replace('text-zen-text', 'text-white');
+        const btnFijo = document.getElementById('btnSueldoFijo');
+        btnFijo.classList.replace('bg-gray-400', 'bg-zen-border');
+        btnFijo.classList.replace('text-white', 'text-zen-text');
+    });
+
+    let currentProgress = 10;
+    const btnWorkDay = document.getElementById('btnWorkDay');
+    const progressBar = document.getElementById('progressBar');
+    const progressText = document.getElementById('progressText');
+    const plantAvatar = document.getElementById('plantAvatar');
+
+    btnWorkDay.addEventListener('click', function() {
+        if (currentProgress < 100) {
+            currentProgress += 15;
+            if (currentProgress > 100) currentProgress = 100;
+            
+            progressBar.style.width = currentProgress + '%';
+            progressText.innerText = currentProgress + '% Completado';
+            
+            plantAvatar.classList.add('scale-110');
+            setTimeout(() => plantAvatar.classList.remove('scale-110'), 300);
+
+            if (currentProgress >= 40 && currentProgress < 80) {
+                plantAvatar.innerHTML = '&#x1F33F;'; 
+            } else if (currentProgress >= 80) {
+                plantAvatar.innerHTML = '&#x1F333;'; 
+            }
+
+            if(currentProgress === 100) {
+                btnWorkDay.innerText = '¡Meta Alcanzada!';
+                btnWorkDay.classList.replace('bg-zen-text', 'bg-zen-primary');
+            }
+        }
+    });
+
+    const ctxFoda = document.getElementById('fodaChart').getContext('2d');
+    const fodaChart = new Chart(ctxFoda, {
+        type: 'polarArea',
+        data: {
+            labels: ['Fortalezas', 'Oportunidades', 'Debilidades', 'Amenazas'],
+            datasets: [{
+                data: [8, 7, 5, 6],
+                backgroundColor: [
+                    'rgba(74, 222, 128, 0.6)', 
+                    'rgba(251, 191, 36, 0.6)', 
+                    'rgba(248, 113, 113, 0.6)', 
+                    'rgba(251, 146, 60, 0.6)'  
+                ],
+                borderColor: [
+                    '#22c55e', '#f59e0b', '#ef4444', '#f97316'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'right' }
+            },
+            scales: {
+                r: {
+                    ticks: { display: false }
+                }
+            }
+        }
+    });
+
+    const fodaTabs = document.querySelectorAll('.foda-tab');
+    const fodaContents = document.querySelectorAll('.foda-content');
+
+    fodaTabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => {
+            fodaTabs.forEach(t => {
+                t.classList.remove('active', 'bg-zen-primary', 'text-white');
+                t.classList.add('bg-gray-100', 'text-gray-600');
+            });
+            fodaContents.forEach(c => c.classList.add('hide'));
+
+            tab.classList.remove('bg-gray-100', 'text-gray-600');
+            
+            const targetId = tab.getAttribute('data-target');
+            if(targetId === 'fortalezas') tab.classList.add('bg-zen-primary', 'text-white');
+            if(targetId === 'oportunidades') tab.classList.add('bg-yellow-500', 'text-white');
+            if(targetId === 'debilidades') tab.classList.add('bg-red-500', 'text-white');
+            if(targetId === 'amenazas') tab.classList.add('bg-orange-500', 'text-white');
+
+            document.getElementById(targetId).classList.remove('hide');
+
+            const highlightData = [0, 0, 0, 0];
+            highlightData[index] = fodaChart.data.datasets[0].data[index];
+            
+            const defaultBg = [
+                'rgba(74, 222, 128, 0.2)', 
+                'rgba(251, 191, 36, 0.2)', 
+                'rgba(248, 113, 113, 0.2)', 
+                'rgba(251, 146, 60, 0.2)'
+            ];
+            const activeBg = [
+                'rgba(74, 222, 128, 0.8)', 
+                'rgba(251, 191, 36, 0.8)', 
+                'rgba(248, 113, 113, 0.8)', 
+                'rgba(251, 146, 60, 0.8)'
+            ];
+            
+            fodaChart.data.datasets[0].backgroundColor = defaultBg.map((color, i) => i === index ? activeBg[i] : color);
+            fodaChart.update();
+        });
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+
+</script>
+</body>
+</html>
